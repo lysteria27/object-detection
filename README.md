@@ -1,6 +1,6 @@
 # Object Detection - using Penn-Fudan Dataset
 
-## -------------------Steps for reproducing this project----------------------
+## --------------------Steps for reproducing this project----------------------
 
 ## 1. Clone and enter the repo
 ```bash
@@ -9,7 +9,7 @@ cd object-detection
 ```
 
 ## 2. Set up the folders git doesn't track
-Git only tracks files, not empty folders — so these must be created manually
+As Git only tracks files and not folders, these must be created manually
 after cloning (they're gitignored on purpose: `data/` is large downloaded
 data, `outputs/` holds run artifacts, both are regenerable rather than
 version-controlled):
@@ -18,10 +18,6 @@ version-controlled):
 mkdir data
 mkdir outputs
 ```
-
-`mlruns.db` (MLflow's tracking database) and `mlartifacts/` (MLflow's
-artifact store) do **not** need manual creation — MLflow creates both
-automatically the first time you run training.
 
 ## 3. Set up the environment
 ```bash
@@ -67,7 +63,7 @@ curves, final mAP/mAP@50/mAP@75/mAR, and download logged model weights.
 
 Build the image:
 ```bash
-docker build -t mlops-assignment .
+docker build -t object-detection
 ```
 
 Run training (uses volumes so MLflow logs/weights persist on your host,
@@ -76,7 +72,7 @@ not just inside the ephemeral container):
 docker run \
   -v ${PWD}/mlruns.db:/app/mlruns.db \
   -v ${PWD}/outputs:/app/outputs \
-  mlops-assignment
+  object-detection
 ```
 
 To run the second experiment config instead:
@@ -84,7 +80,7 @@ To run the second experiment config instead:
 docker run \
   -v ${PWD}/mlruns.db:/app/mlruns.db \
   -v ${PWD}/outputs:/app/outputs \
-  mlops-assignment python src/training/train.py --config configs/exp2_lowlr_moreepochs.yaml
+  object-detection python src/training/train.py --config configs/exp2_lowlr_moreepochs.yaml
 ```
 
 To view the MLflow UI running *inside* the container, map port 5000 and
