@@ -18,3 +18,17 @@ def load_config(config_path):
     if missing:
         raise ValueError(f"Missing required sections in config: {', '.join(missing)}")
     return config
+
+def flatten_config(config):
+    flat_config = {}
+
+    def _flatten(prefix, value):
+        if isinstance(value, dict):
+            for key, nested_value in value.items():
+                next_prefix = f"{prefix}.{key}" if prefix else str(key)
+                _flatten(next_prefix, nested_value)
+        else:
+            flat_config[prefix] = value
+
+    _flatten("", config)
+    return flat_config
