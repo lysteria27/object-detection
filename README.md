@@ -56,10 +56,10 @@ only learning rate and epoch count differ between them.
 ```bash
 mlflow ui --backend-store-uri sqlite:///mlruns.db
 ```
-- Open http://localhost:5000
-- Experiments (sidebar) -> pedestrian_detection -> Evaluation runs (sidebar)
-compare both runs' params, per-epoch loss
-curves, final mAP/mAP@50/mAP@75/mAR, and download logged model weights.
+1. Open http://localhost:5000
+2. Experiments (sidebar) -> pedestrian_detection -> Evaluation runs (sidebar)
+
+Compare both runs' params, per-epoch loss curves, final mAP/mAP@50/mAP@75/mAR, and download logged model weights.
 
 ## 7. Reproducing via Docker
 
