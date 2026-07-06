@@ -3,6 +3,7 @@ import argparse
 import mlflow
 import torch
 
+from pathlib import Path
 from src.utils.config import load_config, flatten_config
 from src.utils.seed import set_seed, seed_worker
 from src.data.dataset_load import PennFudanDataset, get_dataset, collate_fn
@@ -71,6 +72,9 @@ def main(config_path):
     #MLflow setup
     mlflow.set_tracking_uri("sqlite:///mlruns.db")
     mlflow.set_experiment(config["mlflow"]["experiment_name"])
+
+    # Create outputs directory if it doesn't exist
+    Path("outputs").mkdir(exist_ok=True)
 
     with mlflow.start_run(run_name=config["mlflow"]["run_name"]):
         mlflow.log_params(flatten_config(config))
