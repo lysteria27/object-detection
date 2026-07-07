@@ -8,18 +8,7 @@ git clone <your-repo-url>
 cd object-detection
 ```
 
-## 2. Set up the folders git doesn't track
-As Git only tracks files and not folders, these must be created manually
-after cloning (they're gitignored on purpose: `data/` is large downloaded
-data, `outputs/` holds run artifacts, both are regenerable rather than
-version-controlled):
-
-```bash
-mkdir data
-mkdir outputs
-```
-
-## 3. Set up the environment
+## 2. Set up the environment
 ```bash
 python -m venv venv1
 source venv1/Scripts/activate   # Git Bash on Windows; use venv1\Scripts\Activate.ps1 in PowerShell
@@ -37,14 +26,14 @@ Then the rest of the dependencies:
 pip install -r requirements.txt
 ```
 
-## 4. Download the dataset
+## 3. Download the dataset
 ```bash
 bash scripts/download_data.sh
 ```
 This fetches Penn-Fudan Pedestrian into `data/PennFudanPed`. Safe to
 re-run — it skips downloading if the folder already exists.
 
-## 5. Run the experiments
+## 4. Run the experiments
 ```bash
 python src/training/train.py --config configs/exp1_baseline.yaml
 python src/training/train.py --config configs/exp2_lowlr_moreepochs.yaml
@@ -52,7 +41,7 @@ python src/training/train.py --config configs/exp2_lowlr_moreepochs.yaml
 Both configs share the same seed (42) so results are directly comparable —
 only learning rate and epoch count differ between them.
 
-## 6. View results in MLflow
+## 5. View results in MLflow
 ```bash
 mlflow ui --backend-store-uri sqlite:///mlruns.db
 ```
@@ -61,7 +50,7 @@ mlflow ui --backend-store-uri sqlite:///mlruns.db
 
 Compare both runs' params, per-epoch loss curves, final mAP/mAP@50/mAP@75/mAR, and download logged model weights.
 
-## 7. Reproducing via Docker
+## 6. Reproducing via Docker
 
 Build the image:
 ```bash
