@@ -32,6 +32,7 @@ def evaluate(model, data_loader, device):
 
             # Accumulate this batch's predictions/targets 
             # into the internal state of the metric object
+            metric.update(preds_cpu, targets_cpu)
 
     # Compute the final mean average precision
     results = metric.compute()
