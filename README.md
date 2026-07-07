@@ -1,5 +1,7 @@
 # Object Detection - using Penn-Fudan Dataset
 
+Object detection using Faster R-CNN on Penn-Fudan dataset. Two experiments were performed both tracked with MLFlow. To view results see below.
+
 ## --------------------Steps for reproducing this project----------------------
 
 ## 1. Clone and enter the repo
