@@ -3,7 +3,10 @@ import argparse
 import mlflow
 import torch
 
+import sys
 from pathlib import Path
+sys.path.append(str(Path(__file__).resolve().parents[2]))
+
 from src.utils.config import load_config, flatten_config
 from src.utils.seed import set_seed, seed_worker
 from src.data.dataset_load import PennFudanDataset, get_dataset, collate_fn
