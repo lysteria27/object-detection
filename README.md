@@ -65,7 +65,7 @@ Compare both runs' params, per-epoch loss curves, final mAP/mAP@50/mAP@75/mAR, a
 
 Build the image:
 ```bash
-docker build -t object-detection
+docker build -t mlops-assignment .
 ```
 
 Run training (uses volumes so MLflow logs/weights persist on your host,
@@ -74,7 +74,7 @@ not just inside the ephemeral container):
 docker run \
   -v ${PWD}/mlruns.db:/app/mlruns.db \
   -v ${PWD}/outputs:/app/outputs \
-  object-detection
+  mlops-assignment
 ```
 
 To run the second experiment config instead:
@@ -82,7 +82,7 @@ To run the second experiment config instead:
 docker run \
   -v ${PWD}/mlruns.db:/app/mlruns.db \
   -v ${PWD}/outputs:/app/outputs \
-  object-detection python src/training/train.py --config configs/exp2_lowlr_moreepochs.yaml
+  mlops-assignment python src/training/train.py --config configs/exp2_lowlr_moreepochs.yaml
 ```
 
 To view the MLflow UI running *inside* the container, map port 5000 and
